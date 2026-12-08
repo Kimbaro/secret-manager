@@ -1,0 +1,10 @@
+.gradle/
+build/
+.idea/
+.kotlin/
+certs/**
+!certs/.gitkeep
+!certs/custody/.gitkeep
+*.pem
+*.key
+*.crt

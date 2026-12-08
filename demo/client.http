@@ -1,0 +1,18 @@
+@host = http://127.0.0.1:8080
+
+### JWT
+POST {{host}}/api/v1/auth/token
+Content-Type: application/json
+
+{ "client_id": "demo" }
+
+### KV
+GET {{host}}/api/v1/secrets/kv/app-db
+Authorization: Bearer {{jwt}}
+
+### SSH
+POST {{host}}/api/v1/ssh-certificates
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{ "target": "app@127.0.0.1" }
